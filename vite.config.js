@@ -29,6 +29,7 @@ export default defineConfig({
                 'Modules/Backend/resources/assets/js/blog/form.js',
                 'Modules/Backend/resources/assets/js/testimonial/index.js',
                 'Modules/Backend/resources/assets/js/cms/contact.js',
+                'Modules/Backend/resources/assets/js/setting/index.js',
             ],
             refresh: true,
         }),

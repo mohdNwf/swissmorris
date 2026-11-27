@@ -40,10 +40,14 @@
     <div class="admin-shell">
         <aside class="admin-sidebar">
             <div class="admin-brand">
-                <span class="admin-brand-icon"><i class="bi bi-smartwatch"></i></span>
-                <div>
-                    <div class="admin-brand-title">{{ config('app.name', 'Laravel') }}</div>
-                </div>
+                @if ($sidebarLogo = setting_file_url('admin_sidebar_logo'))
+                    <img src="{{ $sidebarLogo }}" alt="{{ config('app.name', 'Laravel') }}" class="admin-brand-logo">
+                @else
+                    <span class="admin-brand-icon"><i class="bi bi-smartwatch"></i></span>
+                    <div>
+                        <div class="admin-brand-title">{{ config('app.name', 'Laravel') }}</div>
+                    </div>
+                @endif
             </div>
 
             @include('backend::layouts.sidebar')

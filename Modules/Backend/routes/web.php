@@ -10,6 +10,7 @@ use Modules\Backend\Http\Controllers\Cms\ContactUsCmsController;
 use Modules\Backend\Http\Controllers\DashboardController;
 use Modules\Backend\Http\Controllers\ProfileController;
 use Modules\Backend\Http\Controllers\RoleController;
+use Modules\Backend\Http\Controllers\SettingController;
 use Modules\Backend\Http\Controllers\TestimonialController;
 use Modules\Backend\Http\Controllers\UserController;
 
@@ -158,5 +159,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
         Route::get('contact-us', [ContactUsCmsController::class, 'edit'])->name('contact_us_cms');
         Route::post('contact-us/{id}', [ContactUsCmsController::class, 'update'])->name('contact_us_cms_update');
+    });
+
+    // Settings
+    Route::middleware(['permission:manage_settings'])->prefix('settings')->name('settings.')->group(function () {
+        Route::get('system', [SettingController::class, 'system'])->name('system');
+        Route::post('system', [SettingController::class, 'systemUpdate'])->name('system.update');
+        Route::get('smtp', [SettingController::class, 'smtp'])->name('smtp');
+        Route::post('smtp', [SettingController::class, 'smtpUpdate'])->name('smtp.update');
+        Route::post('smtp/test', [SettingController::class, 'smtpTest'])->name('smtp.test');
     });
 });

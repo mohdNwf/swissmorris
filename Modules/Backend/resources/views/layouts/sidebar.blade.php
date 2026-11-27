@@ -155,6 +155,40 @@
     </div>
     @endcan
 
+    @can('manage_settings')
+    @php
+        $isSettingsActive = request()->routeIs('admin.settings.*');
+    @endphp
+
+    <div class="admin-nav-item">
+        <button class="admin-nav-link dropdown-toggle-btn {{ $isSettingsActive ? 'active' : '' }}"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#settingsSubmenu"
+                aria-expanded="{{ $isSettingsActive ? 'true' : 'false' }}"
+                aria-controls="settingsSubmenu">
+            <i class="bi bi-gear-wide-connected"></i>
+            <span>Settings</span>
+            <i class="bi bi-chevron-down toggle-icon"></i>
+        </button>
+
+        <div class="collapse {{ $isSettingsActive ? 'show' : '' }} admin-submenu-wrapper" id="settingsSubmenu">
+            <div class="admin-submenu">
+                <a class="admin-submenu-link {{ request()->routeIs('admin.settings.system*') ? 'active' : '' }}"
+                    href="{{ route('admin.settings.system') }}">
+                    <span class="bullet"></span>
+                    <span>System Settings</span>
+                </a>
+                <a class="admin-submenu-link {{ request()->routeIs('admin.settings.smtp*') ? 'active' : '' }}"
+                    href="{{ route('admin.settings.smtp') }}">
+                    <span class="bullet"></span>
+                    <span>SMTP Settings</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    @endcan
+
     <div class="admin-nav-item">
         <span class="text-uppercase text-muted fw-bold ms-3" style="font-size: 11px;">ACCOUNT</span>
         <a class="admin-nav-link {{ request()->routeIs('admin.profile') ? 'active' : '' }}" href="{{ route('admin.profile') }}">

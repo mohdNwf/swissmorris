@@ -84,6 +84,13 @@ body {
     box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
 }
 
+.admin-brand-logo {
+    display: block;
+    max-width: 100%;
+    max-height: 48px;
+    object-fit: contain;
+}
+
 .admin-brand-title {
     font-weight: 800;
     font-size: 18px;

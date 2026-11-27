@@ -37,9 +37,15 @@
     {{-- Vite Assets --}}
     @vite('Modules/Frontend/resources/assets/js/app.js')
     @stack('vite')
+
+    {{-- Head scripts from Admin → Settings → SEO & Scripts (trusted admin input, printed as-is) --}}
+    {!! get_setting('script_header') !!}
 </head>
 
 <body>
+    {{-- Body scripts from Admin → Settings → SEO & Scripts --}}
+    {!! get_setting('script_body') !!}
+
     @include('frontend::layouts.partials.toaster')
 
     @include('frontend::layouts.partials.header')
