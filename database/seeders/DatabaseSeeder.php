@@ -15,6 +15,11 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             RolesAndPermissionsSeeder::class,
             CurrencySeeder::class,
+            AttributeSeeder::class,
+            CommonCmsSeeder::class,
+            LegalDocumentSeeder::class,
+            HomeCmsSeeder::class,
+            ProductCmsSeeder::class,
             BlogCmsSeeder::class,
             ContactUsCmsSeeder::class,
         ]);

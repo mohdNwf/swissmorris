@@ -35,7 +35,21 @@ class RolesAndPermissionsSeeder extends Seeder
             ['name' => 'edit_roles', 'label' => 'Edit Roles', 'group_name' => 'Roles & Permissions'],
             ['name' => 'delete_roles', 'label' => 'Delete Roles', 'group_name' => 'Roles & Permissions'],
 
+            // Enquiries
+            ['name' => 'view_contacts', 'label' => 'View & Reply Enquiries', 'group_name' => 'Enquiries'],
+            ['name' => 'delete_contacts', 'label' => 'Delete Enquiries', 'group_name' => 'Enquiries'],
+
+            // Products
+            ['name' => 'view_products', 'label' => 'View Products', 'group_name' => 'Products'],
+            ['name' => 'create_products', 'label' => 'Create Products', 'group_name' => 'Products'],
+            ['name' => 'edit_products', 'label' => 'Edit Products', 'group_name' => 'Products'],
+            ['name' => 'delete_products', 'label' => 'Delete Products', 'group_name' => 'Products'],
+
             // Masters
+            ['name' => 'view_attributes', 'label' => 'View Product Attributes', 'group_name' => 'Masters'],
+            ['name' => 'create_attributes', 'label' => 'Create Product Attributes', 'group_name' => 'Masters'],
+            ['name' => 'edit_attributes', 'label' => 'Edit Product Attributes', 'group_name' => 'Masters'],
+            ['name' => 'delete_attributes', 'label' => 'Delete Product Attributes', 'group_name' => 'Masters'],
             ['name' => 'view_brands', 'label' => 'View Brands', 'group_name' => 'Masters'],
             ['name' => 'create_brands', 'label' => 'Create Brands', 'group_name' => 'Masters'],
             ['name' => 'edit_brands', 'label' => 'Edit Brands', 'group_name' => 'Masters'],

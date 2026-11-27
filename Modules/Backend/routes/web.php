@@ -1,13 +1,20 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Backend\Http\Controllers\AttributeValueController;
 use Modules\Backend\Http\Controllers\Auth\LoginController;
 use Modules\Backend\Http\Controllers\BlogCategoryController;
 use Modules\Backend\Http\Controllers\BlogController;
 use Modules\Backend\Http\Controllers\BrandController;
 use Modules\Backend\Http\Controllers\Cms\BlogCmsController;
+use Modules\Backend\Http\Controllers\Cms\CommonCmsController;
 use Modules\Backend\Http\Controllers\Cms\ContactUsCmsController;
+use Modules\Backend\Http\Controllers\Cms\HomeCmsController;
+use Modules\Backend\Http\Controllers\Cms\LegalDocumentController;
+use Modules\Backend\Http\Controllers\Cms\ProductCmsController;
+use Modules\Backend\Http\Controllers\ContactController;
 use Modules\Backend\Http\Controllers\DashboardController;
+use Modules\Backend\Http\Controllers\ProductController;
 use Modules\Backend\Http\Controllers\ProfileController;
 use Modules\Backend\Http\Controllers\RoleController;
 use Modules\Backend\Http\Controllers\SettingController;
@@ -77,6 +84,55 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     });
     Route::middleware(['permission:delete_roles'])->group(function () {
         Route::delete('roles/{role}', [RoleController::class, 'destroy'])->name('roles.destroy');
+    });
+
+    // Enquiries
+    Route::middleware(['permission:view_contacts'])->group(function () {
+        Route::get('contacts', [ContactController::class, 'index'])->name('contacts');
+        Route::get('contacts/data', [ContactController::class, 'data'])->name('contacts.data');
+        Route::get('contact/view/{id}', [ContactController::class, 'show'])->name('contact.view');
+        Route::get('contact/reply/{id}', [ContactController::class, 'replyForm'])->name('contact.reply.form');
+        Route::post('contact/reply/{id}', [ContactController::class, 'reply'])->name('contact.reply');
+        Route::get('contact/csv', [ContactController::class, 'exportCsv'])->name('contact.csv');
+    });
+    Route::middleware(['permission:delete_contacts'])->group(function () {
+        Route::get('contact/delete/{id}', [ContactController::class, 'destroy'])->name('contact.delete');
+    });
+
+    // Product Management
+    Route::middleware(['permission:view_products'])->group(function () {
+        Route::get('product', [ProductController::class, 'index'])->name('product.index');
+        Route::get('product/data', [ProductController::class, 'data'])->name('product.data');
+    });
+    Route::middleware(['permission:create_products'])->group(function () {
+        Route::get('product/create', [ProductController::class, 'create'])->name('product.create');
+        Route::post('product/store', [ProductController::class, 'store'])->name('product.store');
+    });
+    Route::middleware(['permission:edit_products'])->group(function () {
+        Route::get('product/edit/{id}', [ProductController::class, 'edit'])->name('product.edit');
+        Route::post('product/update/{id}', [ProductController::class, 'update'])->name('product.update');
+    });
+    Route::middleware(['permission:delete_products'])->group(function () {
+        Route::get('product/delete/{id}', [ProductController::class, 'destroy'])->name('product.delete');
+    });
+
+    // Masters: Product Attributes (filter options), by attribute code e.g. attributes/movement
+    Route::middleware(['permission:view_attributes'])->group(function () {
+        Route::get('attributes', [AttributeValueController::class, 'redirectToFirst'])->name('attribute.home');
+        Route::get('attributes/{attribute:code}', [AttributeValueController::class, 'index'])->name('attribute.index');
+        Route::get('attributes/{attribute:code}/data', [AttributeValueController::class, 'data'])->name('attribute.data');
+    });
+    Route::middleware(['permission:create_attributes'])->group(function () {
+        Route::get('attributes/{attribute:code}/create', [AttributeValueController::class, 'create'])->name('attribute.create');
+        Route::post('attributes/{attribute:code}/store', [AttributeValueController::class, 'store'])->name('attribute.store');
+    });
+    Route::middleware(['permission:edit_attributes'])->group(function () {
+        Route::get('attributes/{attribute:code}/edit/{id}', [AttributeValueController::class, 'edit'])->name('attribute.edit');
+        Route::post('attributes/{attribute:code}/update/{id}', [AttributeValueController::class, 'update'])->name('attribute.update');
+        Route::post('attributes/{attribute:code}/sort-order', [AttributeValueController::class, 'updateSortOrder'])->name('attribute.sort');
+    });
+    Route::middleware(['permission:delete_attributes'])->group(function () {
+        Route::get('attributes/{attribute:code}/delete/{id}', [AttributeValueController::class, 'destroy'])->name('attribute.delete');
     });
 
     // Masters: Brand Management
@@ -154,6 +210,20 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 
     // CMS Pages
     Route::prefix('cms')->middleware(['permission:view_cms_pages'])->group(function () {
+        Route::get('common', [CommonCmsController::class, 'edit'])->name('common_cms');
+        Route::post('common/{id}', [CommonCmsController::class, 'update'])->name('common_cms_update');
+
+        Route::get('legal', [LegalDocumentController::class, 'edit'])->name('legal_cms');
+        Route::post('legal/store', [LegalDocumentController::class, 'store'])->name('legal_cms_store');
+        Route::post('legal/{id}', [LegalDocumentController::class, 'update'])->name('legal_cms_update');
+        Route::delete('legal/delete/{id}', [LegalDocumentController::class, 'destroy'])->name('legal_cms_delete');
+
+        Route::get('home', [HomeCmsController::class, 'edit'])->name('home_cms');
+        Route::post('home/{id}', [HomeCmsController::class, 'update'])->name('home_cms_update');
+
+        Route::get('product-cms', [ProductCmsController::class, 'edit'])->name('product_cms');
+        Route::post('product-cms/{id}', [ProductCmsController::class, 'update'])->name('product_cms_update');
+
         Route::get('blog-cms', [BlogCmsController::class, 'edit'])->name('blog_cms');
         Route::post('blog-cms/{id}', [BlogCmsController::class, 'update'])->name('blog_cms_update');
 
