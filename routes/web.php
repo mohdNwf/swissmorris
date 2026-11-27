@@ -1,7 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return view('welcome');
-});
+// Application routes live in the modules:
+//   Modules/Frontend/routes/web.php  – public site  (frontend.*)
+//   Modules/Backend/routes/web.php   – admin panel  (admin.*, prefix /admin)

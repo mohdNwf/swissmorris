@@ -5,7 +5,31 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
+            input: [
+                // Frontend module
+                'Modules/Frontend/resources/assets/js/app.js',
+
+                // Backend (admin) module
+                'Modules/Backend/resources/assets/js/app.js',
+                'Modules/Backend/resources/assets/sass/login.scss',
+                'Modules/Backend/resources/assets/js/login.js',
+                'Modules/Backend/resources/assets/sass/dashboard.scss',
+                'Modules/Backend/resources/assets/js/profile/edit.js',
+                'Modules/Backend/resources/assets/sass/users/index.scss',
+                'Modules/Backend/resources/assets/js/roles/index.js',
+                'Modules/Backend/resources/assets/js/roles/create.js',
+                'Modules/Backend/resources/assets/js/roles/edit.js',
+                'Modules/Backend/resources/assets/js/users/admin.js',
+                'Modules/Backend/resources/assets/js/users/create.js',
+                'Modules/Backend/resources/assets/js/users/edit.js',
+                'Modules/Backend/resources/assets/js/users/phone.js',
+                'Modules/Backend/resources/assets/js/brand/index.js',
+                'Modules/Backend/resources/assets/js/blog-category/index.js',
+                'Modules/Backend/resources/assets/js/blog/index.js',
+                'Modules/Backend/resources/assets/js/blog/form.js',
+                'Modules/Backend/resources/assets/js/testimonial/index.js',
+                'Modules/Backend/resources/assets/js/cms/contact.js',
+            ],
             refresh: true,
         }),
         tailwindcss(),
