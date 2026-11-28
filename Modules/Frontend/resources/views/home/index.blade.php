@@ -9,6 +9,8 @@
 @section('meta_description', $cms->meta_description ?? '')
 @section('meta_keywords', $cms->meta_keywords ?? '')
 @section('meta_canonical', route('frontend.home'))
+{{-- With slides, the hero runs up behind the fixed header --}}
+@section('body_class', $slides ? 'has-hero' : '')
 
 @section('content')
     {{-- ================= 1. Hero slider ================= --}}
@@ -29,7 +31,7 @@
                         <div class="carousel-item {{ $i === 0 ? 'active' : '' }}">
                             <img src="{{ $slide['image_url'] }}" alt="{{ $slide['image_alt'] ?? '' }}" class="home-hero__img"
                                 @if ($i === 0) fetchpriority="high" @else loading="lazy" @endif>
-                            <div class="container home-hero__content">
+                            <div class="home-hero__content">
                                 <div class="home-hero__text">
                                     @if (! empty($slide['title']))
                                         {{-- First slide title is the page H1 --}}
@@ -39,7 +41,7 @@
                                         <p class="home-hero__desc">{{ $slide['description'] }}</p>
                                     @endif
                                     @if (! empty($slide['button_text']) && ! empty($slide['button_link']))
-                                        <a href="{{ url($slide['button_link']) }}" class="home-btn home-btn--light">
+                                        <a href="{{ url($slide['button_link']) }}" class="home-hero__btn">
                                             {{ $slide['button_text'] }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
                                         </a>
                                     @endif

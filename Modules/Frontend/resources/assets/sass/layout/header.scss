@@ -1,76 +1,135 @@
 // =========================================================================
-// Site header: white top bar + sticky white main bar (logo | menu | button)
-// Accent colours follow the site green (--site-primary in app.scss)
+// Site header: floating "pill" bar, fixed at the top.
+// Logo | nav | social icons | divider | Call us (dropdown of numbers).
+// Clear glass with white content while over a hero / banner photo (body.has-hero),
+// solid white with dark content everywhere else.
+// Under 1024px: logo, phone button and hamburger (full-screen teal drawer).
 // =========================================================================
-$header-green: var(--site-primary, #0f766e);
-$header-green-hover: var(--site-primary-hover, #0d5f59);
-$header-text: #0f172a;
-$header-muted: #475569;
-$header-border: #e8efee;
+$h-teal: #35746e;
+$h-teal-dark: #24524d;
+$h-ink: #141414;
+$h-ivory: #f7f5f0;
+$h-ivory-hover: #eeebe5;
+$h-border: #e4dfd4;
+$h-muted: #6b6760;
+$h-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+$h-mobile: 1023.98px;
 
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1030;
-    background: #fff;
-    border-bottom: 0;
-    transition: box-shadow 0.25s ease;
+// Floats over the page (fixed). Pages whose hero runs behind it set body.has-hero;
+// every other page gets top padding so its content starts below the bar.
+$h-top: 28px;
+$h-height: 76px;
+$h-top-mobile: 16px;
+$h-height-mobile: 64px;
 
-    &.is-scrolled {
-        box-shadow: 0 6px 24px rgba(15, 118, 110, 0.08);
-    }
-}
+.sm-header {
+    position: fixed;
+    top: $h-top;
+    left: 24px;
+    right: 24px;
+    z-index: 50;
 
-// ---------- Top bar ----------
-.site-topbar {
-    background: #fff;
-    border-bottom: 1px solid $header-border;
-    color: $header-muted;
-    font-size: 13px;
-    letter-spacing: 0.02em;
-
-    .container {
-        min-height: 40px;
-    }
-
-    &__contact {
+    &__bar {
         display: flex;
         align-items: center;
-        gap: 14px;
-        min-width: 0;
+        justify-content: space-between;
+        gap: 24px;
+        height: $h-height;
+        padding: 0 12px 0 36px;
+        border: 1px solid transparent; // coloured in the clear state; kept here so the size never changes
+        border-radius: 999px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(20, 20, 20, 0.1);
+        transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    // ----- Logo -----
+    &__logo {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+        color: $h-ink;
+        text-decoration: none;
+
+        img {
+            display: block;
+            width: auto;
+            height: 46px;
+            transition: filter 0.3s ease;
+        }
+    }
+
+    &__logo-text {
+        font-family: $h-serif;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    // ----- Main navigation -----
+    &__nav {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+
+        ul {
+            display: flex;
+            gap: 36px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
     }
 
     &__link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        color: $header-text;
+        position: relative;
+        display: inline-block;
+        padding: 12px 0;
+        color: $h-ink;
+        font-size: 12px;
         font-weight: 500;
+        letter-spacing: 0.22em;
+        line-height: 1.4;
         text-decoration: none;
-        white-space: nowrap;
+        text-transform: uppercase;
         transition: color 0.2s ease;
 
-        i {
-            color: $header-green;
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0.22em; // letter-spacing adds trailing space: keep the line under the text
+            bottom: 6px;
+            height: 2px;
+            background: $h-teal;
+            transform: scaleX(0);
+            transition: transform 0.25s ease;
         }
 
-        &:hover {
-            color: $header-green;
+        &:hover,
+        &:focus-visible {
+            color: $h-teal;
+        }
+
+        &.is-active {
+            color: $h-teal;
+
+            &::after {
+                transform: scaleX(1);
+            }
         }
     }
 
-    &__sep {
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: $header-green;
-        opacity: 0.4;
+    // ----- Right side -----
+    &__end {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
     }
 
     &__social {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: 2px;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -79,257 +138,445 @@ $header-border: #e8efee;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 30px;
-            height: 30px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            color: #000;
-            font-size: 14px;
-            text-decoration: none;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            color: $h-ink;
+            transition: color 0.2s ease, background-color 0.2s ease;
 
-            &:hover {
-                background: #000;
-                color: #fff;
-
-                img {
-                    filter: brightness(0) invert(1); // white on hover
-                }
+            &:hover,
+            &:focus-visible {
+                color: $h-teal;
             }
         }
+    }
 
-        img {
-            width: 16px;
-            height: 16px;
-            object-fit: contain;
-            filter: brightness(0); // uploaded icons shown in black
-            transition: filter 0.2s ease;
+    &__divider {
+        width: 1px;
+        height: 28px;
+        margin: 0 10px;
+        background: $h-border;
+    }
+
+    // Round icon-only buttons (mobile phone + hamburger)
+    &__icon-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid $h-border;
+        border-radius: 50%;
+        background: #fff;
+        color: $h-ink;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+        &:hover,
+        &[aria-expanded='true'] {
+            border-color: $h-teal;
+            color: $h-teal;
         }
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid $h-teal;
+        outline-offset: 3px;
     }
 }
 
-// ---------- Main bar ----------
-.site-navbar {
-    padding: 0;
-    border-bottom: 1px solid $header-border;
-
-    &__inner {
-        display: flex;
-        align-items: center;
-        min-height: 84px;
-        gap: 24px;
-    }
-
-    // Logo (left)
-    &__brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-        color: $header-text;
-        font-size: 20px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        text-decoration: none;
-
-        i {
-            font-size: 26px;
-            color: $header-green;
-        }
-
-        &:hover {
-            color: $header-text;
-        }
-    }
-
-    &__logo {
-        display: block;
-        max-height: 52px;
-        max-width: 280px;
-        width: auto;
-        object-fit: contain;
-    }
-
-    // Menu (centre) + button (right): desktop layout
-    &__collapse {
-        flex-grow: 1;
-    }
-
-    &__menu {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 40px;
-        flex-grow: 1;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    &__link {
-        position: relative;
-        display: inline-block;
-        padding: 30px 0;
-        color: $header-text;
-        font-size: 14px;
-        font-weight: 500;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        text-decoration: none;
-        transition: color 0.2s ease;
-
-        // underline grows from the centre
-        &::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            bottom: 22px;
-            width: 0;
-            height: 2px;
-            background: $header-green;
-            transform: translateX(-50%);
-            transition: width 0.25s ease;
-        }
-
-        &:hover,
-        &.active {
-            color: $header-green;
-
-            &::after {
-                width: 100%;
-            }
-        }
-    }
-
-    &__action {
-        flex-shrink: 0;
-    }
+// ----- Call us button + dropdown -----
+.sm-call {
+    position: relative;
 
     &__btn {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        padding: 12px 28px;
-        border: 1px solid $header-green;
+        gap: 10px;
+        height: 52px;
+        padding: 0 16px;
+        border: 1px solid $h-teal;
         border-radius: 999px;
-        background: $header-green;
-        color: #fff;
-        font-size: 13px;
+        background: #fff;
+        color: $h-teal;
+        font-family: inherit;
+        font-size: 12px;
         font-weight: 600;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.2em;
         text-transform: uppercase;
-        text-decoration: none;
         white-space: nowrap;
-        transition: background-color 0.25s ease, color 0.25s ease;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+        > svg:last-child {
+            transition: transform 0.2s ease;
+        }
 
         &:hover {
-            background: transparent;
-            color: $header-green;
+            background: $h-teal;
+            color: #fff;
+        }
+
+        &[aria-expanded='true'] > svg:last-child {
+            transform: rotate(180deg);
         }
     }
 
-    // Hamburger (mobile only)
-    &__toggler {
-        display: none;
-        flex-direction: column;
-        justify-content: center;
-        gap: 5px;
-        width: 40px;
-        height: 40px;
-        margin-left: auto;
-        padding: 0 8px;
-        border: 0;
-        background: transparent;
+    &__menu {
+        position: absolute;
+        top: calc(100% + 12px);
+        right: 0;
+        z-index: 10;
+        width: 300px;
+        max-width: calc(100vw - 32px);
+        padding: 12px;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 16px 40px rgba(20, 20, 20, 0.16);
+        animation: sm-drop 0.18s ease;
 
-        span {
-            display: block;
-            height: 2px;
-            background: $header-text;
-            transition: transform 0.25s ease, opacity 0.25s ease;
-        }
-
-        &[aria-expanded='true'] {
-            span:nth-child(1) {
-                transform: translateY(7px) rotate(45deg);
-            }
-
-            span:nth-child(2) {
-                opacity: 0;
-            }
-
-            span:nth-child(3) {
-                transform: translateY(-7px) rotate(-45deg);
-            }
-        }
-    }
-}
-
-// Desktop: menu and button share the row
-@media (min-width: 992px) {
-    .site-navbar__collapse {
-        display: flex !important;
-        align-items: center;
-        gap: 24px;
-    }
-}
-
-// ---------- Tablet / mobile ----------
-@media (max-width: 991.98px) {
-    .site-navbar {
-        &__inner {
-            flex-wrap: wrap;
-            min-height: 70px;
-            gap: 0;
-        }
-
-        &__logo {
-            max-height: 56px;
-            max-width: 220px;
-        }
-
-        &__toggler {
-            display: flex;
-        }
-
-        &__collapse {
-            flex-basis: 100%;
-        }
-
-        &__menu {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 0;
-            padding: 8px 0;
-            border-top: 1px solid $header-border;
-        }
-
-        &__link {
-            display: block;
-            padding: 14px 0;
-            border-bottom: 1px solid $header-border;
-
-            &::after {
-                display: none;
-            }
-        }
-
-        &__action {
-            padding: 16px 0 20px;
-        }
-
-        &__btn {
-            width: 100%;
-        }
-    }
-}
-
-@media (max-width: 575.98px) {
-    .site-topbar {
-        font-size: 12px;
-
-        // only the first number fits next to the icons on small phones
-        &__contact > :not(:first-child) {
+        &[hidden] {
             display: none;
         }
+    }
+
+    &__heading {
+        margin: 4px 6px 10px;
+        color: $h-muted;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: $h-ivory;
+        color: $h-ink;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background-color 0.2s ease;
+
+        & + & {
+            margin-top: 8px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: $h-ivory-hover;
+            color: $h-ink;
+        }
+    }
+
+    &__dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: $h-teal;
+        color: #fff;
+    }
+}
+
+// ----- Clear state: transparent over a hero / banner photo -----
+// Pages with a photo behind the header set body.has-hero. Until that photo has scrolled
+// out from under the bar (app.js then adds .is-scrolled), the bar is clear glass:
+// a faint tint and blur (keeps white text readable over lighter parts of the photo),
+// a thin white outline, and white logo, links, icons and button.
+.has-hero .sm-header:not(.is-scrolled) {
+    .sm-header__bar {
+        border-color: rgba(255, 255, 255, 0.24);
+        background: rgba(12, 12, 12, 0.14);
+        box-shadow: none;
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+    }
+
+    .sm-header__logo {
+        color: #fff;
+
+        img {
+            filter: brightness(0) invert(1); // black logo shown white
+        }
+    }
+
+    .sm-header__link {
+        color: #fff;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+
+        &::after {
+            background: #fff;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: #fff;
+
+            &::after {
+                transform: scaleX(1);
+            }
+        }
+    }
+
+    .sm-header__social a {
+        color: #fff;
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
+    }
+
+    .sm-header__divider {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .sm-header__icon-btn {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: transparent;
+        color: #fff;
+
+        &:hover,
+        &[aria-expanded='true'] {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+    }
+
+    .sm-call__btn {
+        border-color: rgba(255, 255, 255, 0.7);
+        background: transparent;
+        color: #fff;
+
+        &:hover,
+        &[aria-expanded='true'] {
+            border-color: #fff;
+            background: #fff;
+            color: $h-ink;
+        }
+    }
+
+    // White focus ring on the glass (the numbers card below keeps the teal one)
+    .sm-header__bar a:not(.sm-call__item):focus-visible,
+    .sm-header__bar button:focus-visible {
+        outline-color: #fff;
+    }
+}
+
+@keyframes sm-drop {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+// ----- Mobile drawer -----
+.sm-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1060;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px 32px;
+    overflow-y: auto;
+    background: $h-teal-dark;
+    color: #fff;
+    pointer-events: auto;
+    animation: sm-fade 0.25s ease;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    &__logo {
+        color: #fff;
+        font-family: $h-serif;
+        font-size: 24px;
+        text-decoration: none;
+
+        img {
+            height: 40px;
+            width: auto;
+            filter: brightness(0) invert(1); // black logo shown white on teal
+        }
+    }
+
+    &__close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 50%;
+        background: transparent;
+        color: #fff;
+    }
+
+    &__nav {
+        margin: 48px 0 auto;
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-family: $h-serif;
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.3;
+            text-decoration: none;
+
+            &.is-active {
+                font-style: italic;
+            }
+
+            &.is-active::before {
+                content: '— ';
+            }
+        }
+    }
+
+    &__bottom {
+        margin-top: 40px;
+    }
+
+    &__heading {
+        margin: 0 0 12px;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+    }
+
+    &__phone {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    &__social {
+        display: flex;
+        gap: 10px;
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            color: #fff;
+        }
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+}
+
+@keyframes sm-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body.sm-drawer-open {
+    overflow: hidden;
+}
+
+// Content starts below the fixed header, except where a hero runs behind it
+body:not(.has-hero) .site-main {
+    padding-top: $h-top + $h-height + 20px;
+}
+
+// ----- Under 1024px: logo, phone button, hamburger -----
+@media (max-width: $h-mobile) {
+    .sm-header {
+        top: $h-top-mobile;
+        left: 12px;
+        right: 12px;
+
+        &__bar {
+            height: $h-height-mobile;
+            padding: 0 8px 0 20px;
+            gap: 12px;
+        }
+
+        &__logo img {
+            height: 40px;
+        }
+
+        &__nav,
+        &__social,
+        &__divider {
+            display: none;
+        }
+
+        &__end {
+            gap: 8px;
+        }
+
+        &__icon-btn {
+            display: inline-flex;
+        }
+    }
+
+    .sm-call__btn {
+        display: none;
+    }
+
+    body:not(.has-hero) .site-main {
+        padding-top: $h-top-mobile + $h-height-mobile + 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sm-call__menu,
+    .sm-drawer {
+        animation: none;
     }
 }

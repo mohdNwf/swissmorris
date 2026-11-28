@@ -23,6 +23,9 @@
     $phoneHref = $cms->phone_number ? preg_replace('/[^0-9+]/', '', $cms->phone_number) : null;
 @endphp
 
+{{-- With a banner image, it runs up behind the fixed header --}}
+@section('body_class', $cms->hero_image ? 'has-hero' : '')
+
 @section('content')
 <div class="contact-page-wrapper">
 

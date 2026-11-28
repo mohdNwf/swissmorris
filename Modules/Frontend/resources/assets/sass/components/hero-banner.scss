@@ -117,3 +117,36 @@
         padding: 56px 0 72px;
     }
 }
+
+// ----- Banner behind the fixed header (body.has-hero, set by the page when it has a banner image) -----
+// The banner starts at the very top of the page; its own top padding is kept and the
+// header's height (top offset + bar) is added so the text clears the floating bar.
+body.has-hero {
+    --header-space: 104px; // 28px top + 76px bar
+
+    @media (max-width: 1023.98px) {
+        --header-space: 80px; // 16px top + 64px bar
+    }
+}
+
+.has-hero {
+    .products-hero.hero-banner {
+        padding-top: calc(var(--header-space) + 96px);
+    }
+
+    .blog-figma-hero.hero-banner {
+        padding-top: calc(var(--header-space) + 72px);
+
+        @media (max-width: 767px) {
+            padding-top: calc(var(--header-space) + 48px);
+        }
+    }
+
+    .contact-hero-section.hero-banner {
+        padding-top: calc(var(--header-space) + 88px);
+
+        @media (max-width: 991px) {
+            padding-top: calc(var(--header-space) + 56px);
+        }
+    }
+}

@@ -5,6 +5,9 @@
 @section('meta_keywords', $cms->meta_keywords ?? '')
 @section('meta_canonical', route('frontend.products.index'))
 
+{{-- With a banner image, it runs up behind the fixed header --}}
+@section('body_class', $cms->banner_image ? 'has-hero' : '')
+
 @section('content')
     {{-- ===== Banner (Product CMS) ===== --}}
     @php $banner = $cms->banner_image ? getImage($cms->banner_image) : null; @endphp

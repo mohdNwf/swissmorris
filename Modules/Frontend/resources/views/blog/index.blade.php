@@ -5,6 +5,9 @@
 @section('meta_keywords', $cms->meta_keywords ?? '')
 @section('meta_canonical', request()->url())
 
+{{-- With a banner image, it runs up behind the fixed header --}}
+@section('body_class', $cms->hero_banner_image ? 'has-hero' : '')
+
 @section('content')
 <div class="blog-page-wrapper">
     <!-- Hero: banner image from Blog CMS (light green background when none) -->

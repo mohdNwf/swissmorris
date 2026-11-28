@@ -50,21 +50,12 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label class="form-label ol-form-label" for="header_button_text">Button Text</label>
+        <label class="form-label ol-form-label" for="header_button_text">Call Button Text</label>
         <input type="text" name="header_button_text" id="header_button_text" class="form-control ol-form-control @error('header_button_text') is-invalid @enderror"
-            value="{{ old('header_button_text', $cms->header_button_text) }}" placeholder="e.g. Shop Now">
+            value="{{ old('header_button_text', $cms->header_button_text) }}" placeholder="e.g. Call Us">
         @error('header_button_text')
             <div class="text-danger small mt-1">{{ $message }}</div>
         @enderror
-        <small class="text-muted">Leave empty to hide the header button.</small>
-    </div>
-
-    <div class="col-md-6 mb-3">
-        <label class="form-label ol-form-label" for="header_button_link">Button Link</label>
-        <input type="text" name="header_button_link" id="header_button_link" class="form-control ol-form-control @error('header_button_link') is-invalid @enderror"
-            value="{{ old('header_button_link', $cms->header_button_link) }}" placeholder="e.g. /watches or https://...">
-        @error('header_button_link')
-            <div class="text-danger small mt-1">{{ $message }}</div>
-        @enderror
+        <small class="text-muted">Label of the header button that opens the contact numbers above. Empty shows "Call Us".</small>
     </div>
 </div>

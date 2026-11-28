@@ -24,7 +24,6 @@ class StoreRequest extends FormRequest
             'contact_number' => $phone,
             'alternate_number' => $phone,
             'header_button_text' => 'nullable|string|max:50',
-            'header_button_link' => 'nullable|string|max:255',
 
             // Footer
             'footer_logo' => $image,
