@@ -1,0 +1,461 @@
+/* ==========================================================================
+   Figma Blog Styling - Learnx
+   ========================================================================== */
+
+:root {
+    --blog-teal: #0b9d8a;
+    --blog-teal-hover: #088373;
+    --blog-teal-light: #f4fbfa;
+    --blog-text-dark: #0f172a;
+    --blog-text-muted: #64748b;
+    --blog-card-border: #eef2f6;
+    --blog-border: #e2e8f0;
+}
+
+/* Teal Helper Classes */
+.hover-teal {
+    transition: color 0.2s ease;
+    &:hover {
+        color: var(--blog-teal) !important;
+    }
+}
+
+.text-teal {
+    color: var(--blog-teal) !important;
+}
+
+/* 1. Hero Section matching Figma */
+.blog-figma-hero,
+.blog-hero-section {
+    background-color: var(--blog-teal-light);
+    padding: 44px 0 52px;
+    width: 100%;
+
+    .blog-figma-breadcrumb,
+    .blog-breadcrumb {
+        font-size: 14px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+
+        .breadcrumb-link {
+            color: var(--blog-text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            &:hover {
+                color: var(--blog-teal);
+            }
+        }
+        .breadcrumb-sep {
+            color: #cbd5e1;
+            margin: 0 8px;
+        }
+        .breadcrumb-active {
+            color: var(--blog-teal);
+            font-weight: 600;
+        }
+    }
+
+    .blog-hero-title {
+        font-size: 2.85rem;
+        font-weight: 800;
+        color: var(--blog-text-dark);
+        line-height: 1.18;
+        letter-spacing: -0.5px;
+        max-width: 620px;
+        margin-bottom: 12px;
+    }
+
+    .blog-hero-desc {
+        font-size: 15.5px;
+        line-height: 1.6;
+        color: var(--blog-text-muted);
+        max-width: 620px;
+        margin-bottom: 26px;
+    }
+
+    .blog-search-card,
+    .blog-search-box {
+        max-width: 720px;
+        background: #ffffff;
+        border: 1.5px solid var(--blog-border);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        padding: 6px 8px 6px 18px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+        transition: border-color 0.2s, box-shadow 0.2s;
+        margin-bottom: 16px;
+
+        &:focus-within {
+            border-color: var(--blog-teal);
+            box-shadow: 0 0 0 3px rgba(11, 157, 138, 0.12);
+        }
+
+        .search-icon {
+            color: #94a3b8;
+            font-size: 15px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            border: none;
+            outline: none;
+            box-shadow: none;
+            flex: 1;
+            font-size: 15px;
+            color: var(--blog-text-dark);
+            padding: 8px 0;
+            background: transparent;
+
+            &::placeholder {
+                color: #94a3b8;
+            }
+        }
+
+        .search-btn {
+            background-color: var(--blog-teal);
+            color: #ffffff;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 10px 28px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            flex-shrink: 0;
+
+            &:hover {
+                background-color: var(--blog-teal-hover);
+            }
+
+            &:active {
+                transform: scale(0.98);
+            }
+        }
+    }
+}
+
+/* 2. Featured Post Card matching Figma */
+.featured-blog-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05);
+
+        .featured-img {
+            transform: scale(1.02);
+        }
+    }
+
+    .featured-img-wrapper {
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .featured-img {
+        transition: transform 0.35s ease;
+    }
+
+    .featured-category-badge {
+        color: var(--blog-teal);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    .featured-blog-title {
+        font-size: 2.15rem;
+        line-height: 1.25;
+        color: var(--blog-text-dark);
+        letter-spacing: -0.3px;
+        font-weight: 800;
+    }
+
+    .featured-blog-desc {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--blog-text-muted);
+        max-width: 540px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .read-article-link {
+        color: var(--blog-teal);
+        font-weight: 600;
+        font-size: 14px;
+        transition: transform 0.2s ease, color 0.2s ease;
+        &:hover {
+            color: var(--blog-teal-hover);
+            transform: translateX(4px);
+        }
+    }
+
+    .meta-dot {
+        color: #94a3b8;
+        margin: 0 5px;
+        font-size: 11px;
+    }
+}
+
+/* 3. Section 1: Explore Topics Tabs matching Figma (Rounded 8px Rectangle) */
+.topic-tab-pill {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #dce4ec;
+    color: #475569;
+    border-radius: 8px;
+    padding: 7px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+        border-color: var(--blog-teal);
+        color: var(--blog-teal);
+        background: #ffffff;
+    }
+
+    &.active {
+        background: var(--blog-teal);
+        border-color: var(--blog-teal);
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: none;
+    }
+}
+
+/* 4. Blog Grid Card matching Figma */
+.blog-grid-card {
+    background: #ffffff;
+    border: 1px solid var(--blog-border) !important;
+    border-radius: 20px !important;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 32px rgba(15, 23, 42, 0.07) !important;
+        border-color: #cbd5e1 !important;
+
+        .blog-card-img {
+            transform: scale(1.04);
+        }
+    }
+
+    .blog-card-img-wrapper {
+        height: 215px;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        overflow: hidden;
+        display: block;
+        background: #f8fafc;
+    }
+
+    .blog-card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.35s ease;
+    }
+
+    .blog-card-title {
+        font-size: 1.7rem;
+        font-weight: 700;
+        line-height: 1.38;
+        color: var(--blog-text-dark);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: calc(1.38em * 2);
+        margin-bottom: 8px;
+    }
+
+    .blog-card-excerpt {
+        font-size: 1.4rem;
+        line-height: 1.55;
+        color: var(--blog-text-muted) !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        line-clamp: 3;
+        overflow: hidden;
+        min-height: calc(1.55em * 3); // always reserve 3 lines so cards line up
+        margin-bottom: 20px;
+    }
+}
+
+/* 5. Pagination matching Figma */
+.blog-pagination-nav {
+    margin-top: 48px;
+
+    .blog-figma-pagination-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        .page-item {
+            list-style: none;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+
+            .prev-next-btn {
+                width: auto !important;
+                min-width: auto !important;
+                max-width: none !important;
+                height: auto !important;
+                line-height: 1 !important;
+                background: transparent !important;
+                background-image: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                margin: 0 6px !important;
+                padding: 6px 8px !important;
+                color: var(--blog-teal) !important;
+                font-size: 14px !important;
+                font-weight: 600 !important;
+                text-decoration: none !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                white-space: nowrap !important;
+                cursor: pointer;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: var(--blog-teal-hover) !important;
+                    background: transparent !important;
+                    background-image: none !important;
+                    box-shadow: none !important;
+                }
+
+                &.disabled-btn {
+                    color: var(--blog-teal) !important;
+                    opacity: 0.55 !important;
+                    cursor: default !important;
+                    pointer-events: none !important;
+                }
+            }
+
+            &.disabled {
+                .prev-next-btn {
+                    color: var(--blog-teal) !important;
+                    opacity: 0.55 !important;
+                    cursor: default !important;
+                    pointer-events: none !important;
+                    background: transparent !important;
+                    background-image: none !important;
+                    box-shadow: none !important;
+                }
+            }
+
+            .page-number-btn {
+                width: 34px !important;
+                min-width: 34px !important;
+                max-width: 34px !important;
+                height: 34px !important;
+                line-height: 32px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                border: 1px solid #dce4ec !important;
+                border-radius: 6px !important;
+                color: #475569 !important;
+                font-size: 13.5px !important;
+                font-weight: 500 !important;
+                background: #ffffff !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                text-decoration: none !important;
+                text-align: center !important;
+                transition: all 0.2s ease;
+
+                &:hover {
+                    border-color: var(--blog-teal) !important;
+                    color: var(--blog-teal) !important;
+                    background: #ffffff !important;
+                    background-image: none !important;
+                    box-shadow: none !important;
+                }
+            }
+
+            &.active {
+                .page-number-btn {
+                    background: var(--blog-teal) !important;
+                    background-image: none !important;
+                    border-color: var(--blog-teal) !important;
+                    color: #ffffff !important;
+                    font-weight: 600 !important;
+                    box-shadow: none !important;
+                }
+            }
+
+            .dots-item {
+                width: auto !important;
+                height: auto !important;
+                line-height: 1 !important;
+                border: none !important;
+                background: transparent !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                color: #94a3b8 !important;
+                font-size: 13px !important;
+                padding: 0 4px !important;
+                margin: 0 !important;
+                min-width: 20px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+            }
+        }
+    }
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .blog-hero-section {
+        .blog-hero-title {
+            font-size: 2.2rem;
+        }
+    }
+
+    .featured-blog-card {
+        .featured-blog-title {
+            font-size: 1.65rem;
+        }
+        .featured-img {
+            height: 260px;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .blog-hero-section {
+        padding: 32px 0 40px;
+        .blog-hero-title {
+            font-size: 1.85rem;
+        }
+    }
+}

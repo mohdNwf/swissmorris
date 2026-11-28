@@ -24,7 +24,15 @@ class BlogCmsController extends Controller
     public function update(StoreRequest $request, $id)
     {
         $blogCms = BlogCms::findOrFail(decrypt($id));
-        $blogCms->update($request->validated());
+
+        $uploads = BlogCms::handleImageUploads(
+            $request,
+            BlogCms::fileFields(),
+            $blogCms->fileDirectory(),
+            $blogCms
+        );
+
+        $blogCms->update(array_merge($request->safe()->except(BlogCms::fileFields()), $uploads));
 
         return redirect()
             ->back()

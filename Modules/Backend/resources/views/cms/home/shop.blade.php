@@ -38,5 +38,13 @@
         @error('shop_location')
             <div class="text-danger small mt-1">{{ $message }}</div>
         @enderror
+
+        <label class="form-label ol-form-label mt-3" for="shop_button_text">Button Text</label>
+        <input type="text" name="shop_button_text" id="shop_button_text"
+            class="form-control ol-form-control @error('shop_button_text') is-invalid @enderror"
+            value="{{ old('shop_button_text', $cms->shop_button_text) }}" placeholder="e.g. Book an Appointment">
+        @error('shop_button_text')
+            <div class="text-danger small mt-1">{{ $message }}</div>
+        @enderror
     </div>
 </div>

@@ -1,0 +1,239 @@
+// =========================================================================
+// Site footer: black, 4 columns + bottom bar
+// =========================================================================
+$footer-bg: #000000;
+$footer-bg-bottom: #000000;
+$footer-text: rgba(255, 255, 255, 0.72);
+$footer-heading: #ffffff;
+$footer-line: rgba(255, 255, 255, 0.1);
+$footer-accent: #ffffff;      // hovers / icons / heading underline
+
+.site-footer {
+    padding: 0;
+    border-top: 0;
+    background: $footer-bg;
+    color: $footer-text;
+    font-size: 15px;
+
+    a {
+        color: $footer-text;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $footer-accent;
+        }
+    }
+
+    &__main {
+        padding: 72px 0 56px;
+    }
+
+    // ----- Brand column -----
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        color: #fff !important;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+
+        i {
+            font-size: 26px;
+            color: $footer-accent;
+        }
+    }
+
+    &__logo {
+        display: block;
+        max-height: 56px;
+        max-width: 210px;
+        object-fit: contain;
+    }
+
+    &__about {
+        max-width: 340px;
+        margin-bottom: 24px;
+        line-height: 1.7;
+    }
+
+    &__social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 15px;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                background: $footer-accent;
+                border-color: $footer-accent;
+                color: $footer-bg;
+            }
+        }
+
+        img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+    }
+
+    // ----- Column headings -----
+    &__title {
+        position: relative;
+        margin: 0 0 22px;
+        padding-bottom: 12px;
+        color: $footer-heading;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 32px;
+            height: 2px;
+            background: $footer-accent;
+        }
+
+        &--sm {
+            margin-top: 32px;
+        }
+    }
+
+    // ----- Simple lists (brands, legal) -----
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    // ----- Latest products -----
+    &__products {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            &:hover .site-footer__product-name {
+                color: $footer-accent;
+            }
+        }
+    }
+
+    &__product-thumb {
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        padding: 4px;
+        border-radius: 10px;
+        background: #fff;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    &__product-body {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__product-brand {
+        color: $footer-accent;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    &__product-name {
+        overflow: hidden;
+        color: #fff;
+        font-size: 14px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+    }
+
+    // ----- Contact -----
+    &__contact {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            word-break: break-word;
+        }
+
+        i {
+            margin-top: 2px;
+            color: $footer-accent;
+        }
+    }
+
+    // ----- Bottom bar -----
+    &__bottom {
+        padding: 18px 0;
+        border-top: 1px solid $footer-line;
+        background: $footer-bg-bottom;
+        font-size: 13px;
+    }
+
+    &__bottom-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    @media (max-width: 767.98px) {
+        &__main {
+            padding: 52px 0 40px;
+        }
+
+        &__bottom {
+            text-align: center;
+        }
+    }
+}

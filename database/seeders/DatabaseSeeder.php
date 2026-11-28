@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ProductCmsSeeder::class,
             BlogCmsSeeder::class,
             ContactUsCmsSeeder::class,
+            DemoContentSeeder::class,
         ]);
     }
 }

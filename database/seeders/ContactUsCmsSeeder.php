@@ -16,9 +16,8 @@ class ContactUsCmsSeeder extends Seeder
         ContactUsCms::create([
             'hero_title' => 'Get in Touch',
             'hero_description' => '<p>Questions about a watch, an order or servicing? Our team is here to help.</p>',
-            'hero_feature_1' => 'Expert advice on every timepiece',
-            'hero_feature_2' => 'Fast response within 24 hours',
-            'hero_feature_3' => 'Authorised servicing support',
+            'hero_image' => 'assets/images/contact-us/banner.png', // hero banner: upload in Admin → CMS Pages → Contact Us
+            'hero_image_alt' => 'Our watch boutique',
 
             'email_title' => 'Email Support',
             'email_description' => 'Send us an email and we will reply within one business day.',

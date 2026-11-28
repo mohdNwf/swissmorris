@@ -1,0 +1,328 @@
+// =========================================================================
+// Site header: white top bar + sticky white main bar (logo | menu | button)
+// Accent colours follow the site green (--site-primary in app.scss)
+// =========================================================================
+$header-green: var(--site-primary, #0f766e);
+$header-green-hover: var(--site-primary-hover, #0d5f59);
+$header-text: #0f172a;
+$header-muted: #475569;
+$header-border: #e8efee;
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: #fff;
+    border-bottom: 0;
+    transition: box-shadow 0.25s ease;
+
+    &.is-scrolled {
+        box-shadow: 0 6px 24px rgba(15, 118, 110, 0.08);
+    }
+}
+
+// ---------- Top bar ----------
+.site-topbar {
+    background: #fff;
+    border-bottom: 1px solid $header-border;
+    color: $header-muted;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+
+    .container {
+        min-height: 40px;
+    }
+
+    &__contact {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    &__link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: $header-text;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+
+        i {
+            color: $header-green;
+        }
+
+        &:hover {
+            color: $header-green;
+        }
+    }
+
+    &__sep {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: $header-green;
+        opacity: 0.4;
+    }
+
+    &__social {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: $header-green;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                background: $header-green;
+                color: #fff;
+            }
+        }
+
+        img {
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+        }
+    }
+}
+
+// ---------- Main bar ----------
+.site-navbar {
+    padding: 0;
+    border-bottom: 1px solid $header-border;
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        min-height: 84px;
+        gap: 24px;
+    }
+
+    // Logo (left)
+    &__brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        color: $header-text;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-decoration: none;
+
+        i {
+            font-size: 26px;
+            color: $header-green;
+        }
+
+        &:hover {
+            color: $header-text;
+        }
+    }
+
+    &__logo {
+        display: block;
+        max-height: 52px;
+        max-width: 200px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    // Menu (centre) + button (right): desktop layout
+    &__collapse {
+        flex-grow: 1;
+    }
+
+    &__menu {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        flex-grow: 1;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__link {
+        position: relative;
+        display: inline-block;
+        padding: 30px 0;
+        color: $header-text;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        // underline grows from the centre
+        &::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 22px;
+            width: 0;
+            height: 2px;
+            background: $header-green;
+            transform: translateX(-50%);
+            transition: width 0.25s ease;
+        }
+
+        &:hover,
+        &.active {
+            color: $header-green;
+
+            &::after {
+                width: 100%;
+            }
+        }
+    }
+
+    &__action {
+        flex-shrink: 0;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 28px;
+        border: 1px solid $header-green;
+        border-radius: 999px;
+        background: $header-green;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 0.25s ease, color 0.25s ease;
+
+        &:hover {
+            background: transparent;
+            color: $header-green;
+        }
+    }
+
+    // Hamburger (mobile only)
+    &__toggler {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+        padding: 0 8px;
+        border: 0;
+        background: transparent;
+
+        span {
+            display: block;
+            height: 2px;
+            background: $header-text;
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        &[aria-expanded='true'] {
+            span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            span:nth-child(2) {
+                opacity: 0;
+            }
+
+            span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+        }
+    }
+}
+
+// Desktop: menu and button share the row
+@media (min-width: 992px) {
+    .site-navbar__collapse {
+        display: flex !important;
+        align-items: center;
+        gap: 24px;
+    }
+}
+
+// ---------- Tablet / mobile ----------
+@media (max-width: 991.98px) {
+    .site-navbar {
+        &__inner {
+            flex-wrap: wrap;
+            min-height: 70px;
+            gap: 0;
+        }
+
+        &__logo {
+            max-height: 42px;
+        }
+
+        &__toggler {
+            display: flex;
+        }
+
+        &__collapse {
+            flex-basis: 100%;
+        }
+
+        &__menu {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            padding: 8px 0;
+            border-top: 1px solid $header-border;
+        }
+
+        &__link {
+            display: block;
+            padding: 14px 0;
+            border-bottom: 1px solid $header-border;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        &__action {
+            padding: 16px 0 20px;
+        }
+
+        &__btn {
+            width: 100%;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .site-topbar {
+        font-size: 12px;
+
+        // only the first number fits next to the icons on small phones
+        &__contact > :not(:first-child) {
+            display: none;
+        }
+    }
+}

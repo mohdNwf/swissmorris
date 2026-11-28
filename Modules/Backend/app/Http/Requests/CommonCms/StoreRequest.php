@@ -31,6 +31,12 @@ class StoreRequest extends FormRequest
             'footer_logo_alt' => 'nullable|string|max:255',
             'brand_title' => 'nullable|string|max:255',
             'latest_product_title' => 'nullable|string|max:255',
+            'footer_description' => 'nullable|string|max:500',
+            'footer_contact_title' => 'nullable|string|max:255',
+            'footer_phone' => $phone,
+            'footer_email' => 'nullable|email|max:255',
+            'footer_legal_title' => 'nullable|string|max:255',
+            'copyright_text' => 'nullable|string|max:255',
         ];
 
         foreach (array_keys(CommonCms::SOCIAL_PLATFORMS) as $key) {
@@ -47,6 +53,7 @@ class StoreRequest extends FormRequest
         return [
             'contact_number.regex' => 'Enter a valid contact number, e.g. +91 87250 28882.',
             'alternate_number.regex' => 'Enter a valid alternate number, e.g. +91 87250 28887.',
+            'footer_phone.regex' => 'Enter a valid footer phone number, e.g. +91 87250 28882.',
             '*_link.url' => 'Enter a full link starting with https://',
         ];
     }

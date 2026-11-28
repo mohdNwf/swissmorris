@@ -1,0 +1,573 @@
+// =========================================================================
+// Watches listing: banner, left filter panel, product cards
+// =========================================================================
+$p-green: var(--site-primary, #0f766e);
+$p-green-soft: #ecf7f5;
+$p-text: #0f172a;
+$p-muted: #64748b;
+$p-line: #e5ebea;
+$p-whatsapp: #25d366;
+$p-whatsapp-dark: #1da851;
+
+// ---------- Banner ----------
+.products-hero {
+    padding: 64px 0 56px;
+    background: $p-green-soft;
+    border-bottom: 1px solid #d3ebe7;
+
+    &.hero-banner {
+        padding: 96px 0 88px;
+        border-bottom: 0;
+    }
+
+    &__breadcrumb {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 14px;
+
+        .breadcrumb-link {
+            color: $p-muted;
+            text-decoration: none;
+
+            &:hover {
+                color: $p-green;
+            }
+        }
+
+        .breadcrumb-sep {
+            color: #94a3b8;
+        }
+
+        .breadcrumb-active {
+            color: $p-green;
+            font-weight: 500;
+        }
+    }
+
+    &__title {
+        margin: 0;
+        color: $p-text;
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+
+        @media (max-width: 575.98px) {
+            font-size: 30px;
+        }
+    }
+}
+
+.products-page {
+    padding: 48px 0 88px;
+
+    @media (max-width: 991.98px) {
+        padding-top: 28px;
+    }
+}
+
+// ---------- Filters (left) ----------
+.products-sidebar {
+    @media (min-width: 992px) {
+        position: sticky;
+        top: 150px;
+        max-height: calc(100vh - 170px);
+        overflow-y: auto;
+        padding-right: 6px;
+        scrollbar-width: thin;
+    }
+
+    @media (max-width: 991.98px) {
+        --bs-offcanvas-width: 320px;
+
+        .offcanvas-body {
+            padding: 20px !important;
+        }
+    }
+}
+
+.product-filters {
+    &__head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid $p-text;
+
+        .btn-close {
+            margin-left: 4px;
+        }
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 auto 0 0;
+        color: $p-text;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    &__clear {
+        color: $p-green;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: underline;
+    }
+
+    &__search {
+        position: relative;
+        margin: 18px 0 4px;
+
+        i {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            color: $p-muted;
+            transform: translateY(-50%);
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 14px 11px 40px;
+            border: 1px solid $p-line;
+            border-radius: 999px;
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+            &:focus {
+                border-color: $p-green;
+                box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+            }
+        }
+    }
+}
+
+.filter-group {
+    border-bottom: 1px solid $p-line;
+
+    &__toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 18px 0;
+        border: 0;
+        background: transparent;
+        color: $p-text;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    &__icon {
+        margin-left: auto;
+        color: #94a3b8;
+        font-size: 16px;
+    }
+
+    &__count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 6px;
+        border-radius: 999px;
+        background: $p-green;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 0 0 18px;
+        list-style: none;
+
+        &--scroll {
+            max-height: 260px;
+            overflow-y: auto;
+            padding-right: 6px;
+            scrollbar-width: thin;
+        }
+    }
+}
+
+.filter-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    color: #334155;
+    font-size: 15px;
+    cursor: pointer;
+
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__box {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        border: 1px solid #cbd5e1;
+        border-radius: 3px;
+        background: #fff;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    input[type='radio'] + &__box {
+        border-radius: 50%;
+    }
+
+    input:checked + &__box {
+        border-color: $p-green;
+        background: $p-green
+            url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e")
+            center / 14px no-repeat;
+    }
+
+    input:focus-visible + &__box {
+        box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.25);
+    }
+
+    &__label {
+        flex-grow: 1;
+    }
+
+    &__count {
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    &:hover &__label {
+        color: $p-green;
+    }
+}
+
+.filter-price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 18px;
+
+    input {
+        width: 100%;
+        min-width: 0;
+        padding: 9px 10px;
+        border: 1px solid $p-line;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+
+        &:focus {
+            border-color: $p-green;
+        }
+    }
+
+    &__go {
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 8px;
+        background: $p-green;
+        color: #fff;
+    }
+}
+
+// ---------- Toolbar + chips ----------
+.products-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $p-line;
+
+    &__count {
+        color: $p-muted;
+        font-size: 14px;
+
+        strong {
+            color: $p-text;
+        }
+    }
+
+    &__filters {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border: 1px solid $p-text;
+        border-radius: 999px;
+        background: #fff;
+        color: $p-text;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    &__sort {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        color: $p-muted;
+        font-size: 14px;
+
+        select {
+            padding: 8px 34px 8px 14px;
+            border: 1px solid $p-line;
+            border-radius: 999px;
+            background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23334155' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") right 12px center / 12px no-repeat;
+            color: $p-text;
+            font-size: 14px;
+            appearance: none;
+            cursor: pointer;
+            outline: none;
+
+            &:focus {
+                border-color: $p-green;
+            }
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        flex-wrap: wrap;
+
+        &__sort span {
+            display: none;
+        }
+    }
+}
+
+.products-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+
+    &__clear {
+        margin-left: 4px;
+        color: $p-green;
+        font-size: 13px;
+        text-decoration: underline;
+    }
+}
+
+.products-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px 5px 14px;
+    border: 1px solid #b7ddd6;
+    border-radius: 999px;
+    background: $p-green-soft;
+    color: $p-green;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    i {
+        font-size: 16px;
+    }
+
+    &:hover {
+        background: #d3ebe7;
+        color: $p-green;
+    }
+}
+
+// ---------- Product card ----------
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid $p-line;
+    border-radius: 14px;
+    background: #fff;
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        border-color: transparent;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.1);
+        transform: translateY(-4px);
+
+        .product-card__media img {
+            transform: scale(1.05);
+        }
+    }
+
+    &__media {
+        position: relative;
+        aspect-ratio: 1;
+        padding: 24px;
+        background: #f8faf9;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+    }
+
+    &__media-link {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 1;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: $p-green;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+
+        &--offer {
+            background: #dc2626;
+        }
+
+        &--muted {
+            background: #475569;
+        }
+
+        &--right {
+            left: auto;
+            right: 14px;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        padding: 18px 18px 20px;
+        text-align: center;
+    }
+
+    &__brand {
+        color: $p-text;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    &__name {
+        margin: 4px 0 2px;
+        color: #334155;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+        text-transform: uppercase;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                color: $p-green;
+            }
+        }
+    }
+
+    &__ref {
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    &__price {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        margin: 12px 0 16px;
+    }
+
+    &__price-now {
+        color: $p-text;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    &__price-was {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: auto;
+        padding: 11px 16px;
+        border: 1px solid $p-green;
+        border-radius: 999px;
+        background: $p-green;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            background: transparent;
+            color: $p-green;
+        }
+
+        &--whatsapp {
+            border-color: $p-whatsapp;
+            background: $p-whatsapp;
+
+            i {
+                font-size: 16px;
+            }
+
+            &:hover {
+                border-color: $p-whatsapp-dark;
+                background: $p-whatsapp-dark;
+                color: #fff;
+            }
+        }
+    }
+}
+
+// Dim the grid while a filter change reloads the page
+.products-loading .products-page .col-lg-9 {
+    opacity: 0.5;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}

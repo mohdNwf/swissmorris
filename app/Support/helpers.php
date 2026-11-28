@@ -80,7 +80,9 @@ if (! function_exists('recaptcha_enabled')) {
 if (! function_exists('whatsapp_buy_now_url')) {
     /**
      * wa.me link for the "Buy Now" button, with the saved message ({product} and {url}
-     * are replaced). Null when no WhatsApp number is set.
+     * are replaced). The product is always in the message: a default is used when none
+     * is saved, and the product is appended when the saved one has no {product}.
+     * Null when no WhatsApp number is set.
      */
     function whatsapp_buy_now_url(?string $product = null, ?string $url = null): ?string
     {
@@ -89,7 +91,14 @@ if (! function_exists('whatsapp_buy_now_url')) {
             return null;
         }
 
-        $message = strtr((string) get_setting('whatsapp_buy_now_message', ''), [
+        $template = trim((string) get_setting('whatsapp_buy_now_message', ''));
+        if ($template === '') {
+            $template = filled($product) ? 'Hi, I am interested in {product}. {url}' : 'Hi, I would like to know more.';
+        } elseif (filled($product) && ! str_contains($template, '{product}')) {
+            $template .= "\n\n{product}".(str_contains($template, '{url}') ? '' : "\n{url}");
+        }
+
+        $message = strtr($template, [
             '{product}' => (string) $product,
             '{url}' => (string) $url,
         ]);

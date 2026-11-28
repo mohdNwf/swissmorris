@@ -1,0 +1,425 @@
+// Blog detail page (blog/show.blade.php)
+// Design only. px sizes on purpose: the site root font is ~10px.
+
+$bd-teal: #0b9d8a;
+$bd-teal-dark: #088373;
+$bd-teal-soft: #e6f7f2;
+$bd-page-bg: #f7f8fa;
+$bd-border: #eaecf0;
+$bd-heading: #101828;
+$bd-text: #475467;
+$bd-muted: #667085;
+
+.bd-page {
+    padding: 32px 0 80px;
+    background: $bd-page-bg;
+    font-family: "Poppins", sans-serif;
+
+    @media (max-width: 991px) {
+        padding: 24px 0 56px;
+    }
+}
+
+// ---------- Breadcrumb ----------
+.bd-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: $bd-muted;
+
+    a {
+        color: $bd-muted;
+        text-decoration: none;
+        transition: color 0.2s ease;
+
+        &:hover {
+            color: $bd-teal;
+        }
+    }
+
+    &__sep {
+        color: #cbd5e1;
+    }
+
+    &__current {
+        max-width: 420px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font-weight: 600;
+        color: $bd-teal;
+    }
+}
+
+// ---------- Article card ----------
+.bd-article {
+    padding: 40px;
+    border: 1px solid $bd-border;
+    border-radius: 20px;
+    background: #fff;
+
+    @media (max-width: 767px) {
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+}
+
+.bd-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+
+    // Minimal: plain text "CATEGORY · Date"
+    &__category {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $bd-teal;
+    }
+
+    &__category + &__date::before {
+        content: "·";
+        margin-right: 10px;
+        color: #cbd5e1;
+    }
+
+    &__date {
+        color: $bd-muted;
+    }
+}
+
+.bd-title {
+    margin: 0 0 18px;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.3px;
+    color: $bd-heading;
+
+    @media (max-width: 991px) {
+        font-size: 26px;
+    }
+
+    @media (max-width: 575px) {
+        font-size: 22px;
+    }
+}
+
+.bd-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+
+    &__img {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    &__name {
+        font-size: 14px;
+        font-weight: 500;
+        color: $bd-text;
+    }
+}
+
+.bd-banner {
+    margin-bottom: 32px;
+    border-radius: 16px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    max-height: 460px;
+    width: 100%;
+    background: #f1f5f9;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// ---------- Article body (HTML from the editor) ----------
+.bd-content {
+    font-size: 16px;
+    line-height: 1.85;
+    color: $bd-text;
+    overflow-wrap: anywhere;
+
+    // Editor HTML can carry its own fonts (e.g. a serif); keep the site font
+    &,
+    * {
+        font-family: "Poppins", sans-serif !important;
+    }
+
+    > *:first-child {
+        margin-top: 0;
+    }
+
+    > *:last-child {
+        margin-bottom: 0;
+    }
+
+    p,
+    li {
+        font-size: 16px;
+        line-height: 1.85;
+        color: $bd-text;
+    }
+
+    p {
+        margin: 0 0 18px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 32px 0 14px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: $bd-heading;
+    }
+
+    h1 { font-size: 28px; }
+    h2 { font-size: 24px; }
+    h3 { font-size: 20px; }
+    h4 { font-size: 18px; }
+    h5,
+    h6 { font-size: 16px; }
+
+    a {
+        color: $bd-teal;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: $bd-teal-dark;
+        }
+    }
+
+    strong,
+    b {
+        font-weight: 600;
+        color: $bd-heading;
+    }
+
+    ul,
+    ol {
+        margin: 0 0 18px;
+        padding-left: 22px;
+
+        li {
+            margin-bottom: 8px;
+
+            &::marker {
+                color: $bd-teal;
+            }
+        }
+    }
+
+    ul {
+        list-style: disc;
+    }
+
+    ol {
+        list-style: decimal;
+    }
+
+    blockquote {
+        margin: 24px 0;
+        padding: 16px 20px;
+        border-left: 4px solid $bd-teal;
+        border-radius: 0 12px 12px 0;
+        background: $bd-teal-soft;
+        font-style: italic;
+        color: $bd-heading;
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        margin: 8px 0 20px;
+        border-radius: 12px;
+    }
+
+    table {
+        width: 100%;
+        margin: 0 0 20px;
+        border-collapse: collapse;
+        font-size: 15px;
+
+        th,
+        td {
+            padding: 10px 12px;
+            border: 1px solid $bd-border;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: $bd-heading;
+        }
+    }
+
+    hr {
+        margin: 28px 0;
+        border-color: $bd-border;
+        opacity: 1;
+    }
+
+    @media (max-width: 575px) {
+        &,
+        p,
+        li {
+            font-size: 15px;
+        }
+
+        h1 { font-size: 24px; }
+        h2 { font-size: 21px; }
+        h3 { font-size: 18px; }
+    }
+}
+
+// ---------- Sidebar ----------
+.bd-aside {
+    position: sticky;
+    top: 100px;
+
+    @media (max-width: 991px) {
+        position: static;
+    }
+}
+
+.bd-related {
+    padding: 24px;
+    border: 1px solid $bd-border;
+    border-radius: 20px;
+    background: #fff;
+
+    &__title {
+        margin: 0 0 8px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid $bd-border;
+        font-size: 18px;
+        font-weight: 600;
+        color: $bd-heading;
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px dashed $bd-border;
+        text-decoration: none;
+
+        &:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        &:hover .bd-related__name {
+            color: $bd-teal;
+        }
+
+        &:hover .bd-related__thumb img {
+            transform: scale(1.06);
+        }
+    }
+
+    &__thumb {
+        flex-shrink: 0;
+        width: 92px;
+        height: 70px;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f1f5f9;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    &__name {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: $bd-heading;
+        transition: color 0.2s ease;
+    }
+
+    &__date {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: $bd-muted;
+
+        i {
+            font-size: 12px;
+        }
+    }
+
+    &__empty {
+        margin: 12px 0 0;
+        font-size: 14px;
+        color: $bd-muted;
+    }
+}
+
+.bd-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $bd-teal;
+    text-decoration: none;
+    transition: gap 0.2s ease, color 0.2s ease;
+
+    &:hover {
+        gap: 12px;
+        color: $bd-teal-dark;
+    }
+}

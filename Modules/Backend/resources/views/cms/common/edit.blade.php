@@ -6,7 +6,7 @@
     // Open the tab holding the first validation error
     $firstError = array_key_first($errors->getMessages()) ?? '';
     $activeTab = match (true) {
-        str_starts_with($firstError, 'footer_') || in_array($firstError, ['brand_title', 'latest_product_title'], true) => 'footer',
+        str_starts_with($firstError, 'footer_') || in_array($firstError, ['brand_title', 'latest_product_title', 'copyright_text'], true) => 'footer',
         (bool) preg_match('/^(' . implode('|', array_keys(\App\Models\CommonCms::SOCIAL_PLATFORMS)) . ')_/', $firstError) => 'social',
         default => 'header',
     };

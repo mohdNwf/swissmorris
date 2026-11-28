@@ -8,6 +8,12 @@ export default defineConfig({
             input: [
                 // Frontend module
                 'Modules/Frontend/resources/assets/js/app.js',
+                'Modules/Frontend/resources/assets/js/home/index.js',
+                'Modules/Frontend/resources/assets/js/blog/index.js',
+                'Modules/Frontend/resources/assets/js/contact/index.js',
+                'Modules/Frontend/resources/assets/js/products/index.js',
+                'Modules/Frontend/resources/assets/js/products/show.js',
+                'Modules/Frontend/resources/assets/sass/contact-us/style.scss',
 
                 // Backend (admin) module
                 'Modules/Backend/resources/assets/js/app.js',

@@ -1,0 +1,109 @@
+// Legal document page (/legal/{slug})
+.legal-hero {
+    padding: 56px 0 40px;
+    background: #ecf7f5;
+    border-bottom: 1px solid #d3ebe7;
+}
+
+.legal-breadcrumb {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--site-muted);
+
+    a {
+        color: var(--site-muted);
+        text-decoration: none;
+
+        &:hover {
+            color: var(--site-primary);
+        }
+    }
+
+    span:last-child {
+        color: var(--site-primary);
+        font-weight: 500;
+    }
+}
+
+.legal-title {
+    margin: 0 0 6px;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--site-text);
+}
+
+.legal-updated {
+    margin: 0;
+    font-size: 14px;
+    color: var(--site-muted);
+}
+
+.legal-body {
+    padding: 48px 0 80px;
+}
+
+.legal-nav {
+    position: sticky;
+    top: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+
+    &__link {
+        padding: 10px 14px;
+        border-radius: 8px;
+        color: var(--site-text);
+        font-size: 15px;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            background: #ecf7f5;
+            color: var(--site-primary);
+        }
+
+        &.active {
+            background: var(--site-primary);
+            color: #fff;
+        }
+    }
+}
+
+.legal-content {
+    padding: 36px 40px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #334155;
+
+    h1, h2, h3, h4 {
+        margin: 1.6em 0 0.6em;
+        color: var(--site-text);
+        font-weight: 700;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    a {
+        color: var(--site-primary);
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    @media (max-width: 575.98px) {
+        padding: 24px 20px;
+    }
+}

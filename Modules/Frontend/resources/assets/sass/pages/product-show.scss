@@ -1,0 +1,518 @@
+// =========================================================================
+// Product detail page (/watches/{slug})
+// =========================================================================
+$pd-green: var(--site-primary, #0f766e);
+$pd-green-soft: #ecf7f5;
+$pd-text: #0f172a;
+$pd-muted: #64748b;
+$pd-line: #e5ebea;
+
+.pd-page {
+    padding: 28px 0 64px;
+}
+
+.pd-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: #94a3b8;
+    font-size: 13px;
+
+    a {
+        color: $pd-muted;
+        text-decoration: none;
+
+        &:hover {
+            color: $pd-green;
+        }
+    }
+
+    &__current {
+        color: $pd-text;
+        font-weight: 500;
+    }
+}
+
+// ---------- Gallery ----------
+.pd-gallery {
+    display: flex;
+    gap: 16px;
+
+    &__thumbs {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex-shrink: 0;
+        width: 86px;
+    }
+
+    &__thumb {
+        aspect-ratio: 1;
+        padding: 6px;
+        border: 1px solid $pd-line;
+        border-radius: 10px;
+        background: #f8faf9;
+        cursor: pointer;
+        transition: border-color 0.2s ease;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        &:hover,
+        &.active {
+            border-color: $pd-green;
+        }
+
+        &.active {
+            box-shadow: 0 0 0 1px $pd-green;
+        }
+    }
+
+    &__main {
+        position: relative;
+        flex-grow: 1;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 18px;
+        background: #f8faf9;
+        cursor: zoom-in;
+
+        .product-card__badge {
+            top: 20px;
+            left: 20px;
+        }
+
+        &.is-zoomed .pd-gallery__img {
+            transform: scale(1.8);
+        }
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        padding: 32px;
+        object-fit: contain;
+        transition: transform 0.25s ease, opacity 0.15s ease;
+
+        &.is-switching {
+            opacity: 0;
+        }
+    }
+
+    &__nav {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: $pd-text;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+        opacity: 0;
+        transform: translateY(-50%);
+        transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+        &--prev {
+            left: 16px;
+        }
+
+        &--next {
+            right: 16px;
+        }
+
+        &:hover {
+            background: $pd-green;
+            color: #fff;
+        }
+    }
+
+    &__main:hover &__nav,
+    &__nav:focus-visible {
+        opacity: 1;
+    }
+
+    // Phones: thumbnails under the image, scrolling sideways
+    @media (max-width: 767.98px) {
+        flex-direction: column-reverse;
+
+        &__thumbs {
+            flex-direction: row;
+            width: auto;
+            overflow-x: auto;
+
+            .pd-gallery__thumb {
+                flex: 0 0 72px;
+            }
+        }
+
+        &__nav {
+            opacity: 1;
+        }
+    }
+}
+
+// ---------- Summary ----------
+.pd-summary {
+    position: sticky;
+    top: 150px;
+
+    &__brand {
+        display: inline-block;
+        margin-bottom: 6px;
+        color: $pd-green;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    &__title {
+        margin: 0 0 12px;
+        color: $pd-text;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1.25;
+        text-transform: uppercase;
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid $pd-line;
+        color: $pd-muted;
+        font-size: 14px;
+
+        strong {
+            color: $pd-text;
+            font-weight: 600;
+        }
+    }
+}
+
+.pd-stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+
+    &--in {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    &--out {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+}
+
+.pd-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 14px;
+    margin-top: 22px;
+
+    &__now {
+        color: $pd-text;
+        font-size: 32px;
+        font-weight: 700;
+    }
+
+    &__was {
+        color: #94a3b8;
+        font-size: 18px;
+    }
+
+    &__save {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #fee2e2;
+        color: #b91c1c;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    &__note {
+        margin: 4px 0 24px;
+        color: $pd-muted;
+        font-size: 13px;
+    }
+}
+
+.pd-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: $pd-green-soft;
+    }
+
+    &__label {
+        color: $pd-muted;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    &__value {
+        color: $pd-text;
+        font-size: 15px;
+        font-weight: 600;
+    }
+}
+
+.pd-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid $pd-green;
+    border-radius: 999px;
+    background: $pd-green;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+    i {
+        font-size: 18px;
+    }
+
+    &:hover {
+        background: transparent;
+        color: $pd-green;
+    }
+
+    &--whatsapp {
+        border-color: #25d366;
+        background: #25d366;
+
+        &:hover {
+            border-color: #1da851;
+            background: #1da851;
+            color: #fff;
+        }
+    }
+
+    &--outline {
+        background: transparent;
+        color: $pd-green;
+
+        &:hover {
+            background: $pd-green;
+            color: #fff;
+        }
+    }
+
+    &--ghost {
+        border-color: $pd-line;
+        background: transparent;
+        color: $pd-text;
+        letter-spacing: 0.04em;
+        text-transform: none;
+
+        &:hover {
+            border-color: $pd-green;
+            background: transparent;
+            color: $pd-green;
+        }
+    }
+}
+
+.pd-trust {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 26px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid $pd-line;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        color: $pd-muted;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    i {
+        color: $pd-green;
+        font-size: 24px;
+    }
+}
+
+// ---------- Description + specs ----------
+.pd-details {
+    margin-top: 64px;
+}
+
+.pd-tabs {
+    gap: 32px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid $pd-line;
+
+    &__btn {
+        position: relative;
+        padding: 14px 0;
+        border: 0;
+        background: none;
+        color: $pd-muted;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: transparent;
+            transition: background-color 0.2s ease;
+        }
+
+        &:hover,
+        &.active {
+            color: $pd-text;
+        }
+
+        &.active::after {
+            background: $pd-green;
+        }
+    }
+}
+
+.pd-description {
+    max-width: 860px;
+    color: #334155;
+    font-size: 16px;
+    line-height: 1.8;
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+.pd-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 48px;
+    margin: 0;
+
+    > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid $pd-line;
+    }
+
+    dt {
+        color: $pd-muted;
+        font-weight: 400;
+    }
+
+    dd {
+        margin: 0;
+        color: $pd-text;
+        font-weight: 600;
+        text-align: right;
+    }
+
+    @media (max-width: 767.98px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// ---------- Related ----------
+.pd-related {
+    padding: 64px 0 88px;
+    background: #f8faf9;
+    border-top: 1px solid $pd-line;
+
+    &__head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    &__title {
+        margin: 0;
+        color: $pd-text;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    &__all {
+        color: $pd-green;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+@media (max-width: 991.98px) {
+    .pd-summary {
+        position: static;
+
+        &__title {
+            font-size: 24px;
+        }
+    }
+
+    .pd-price__now {
+        font-size: 26px;
+    }
+}

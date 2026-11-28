@@ -32,9 +32,6 @@ class StoreRequest extends FormRequest
             // Hero
             'hero_title' => 'nullable|string|max:255',
             'hero_description' => 'nullable|string',
-            'hero_feature_1' => 'nullable|string|max:255',
-            'hero_feature_2' => 'nullable|string|max:255',
-            'hero_feature_3' => 'nullable|string|max:255',
             'hero_image' => 'nullable|image:allow_svg|mimes:jpg,jpeg,png,svg,webp|max:4096',
             'hero_image_alt' => 'nullable|string|max:255',
 

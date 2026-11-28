@@ -1,0 +1,109 @@
+// =========================================================================
+// Hero banner: full-width background image (no overlay).
+// Add .hero-banner to a hero <section> (blog + contact) with an
+// <img class="hero-banner__img"> inside: a real image, so it keeps its alt text.
+// Without an image the section keeps its light background.
+// =========================================================================
+.hero-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #0f172a !important;
+
+    &__img {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    > .container {
+        position: relative;
+    }
+
+    // ----- Text on the image -----
+    h1,
+    .products-hero__title,
+    .blog-hero-title,
+    .contact-hero-title {
+        color: #fff !important;
+    }
+
+    .blog-hero-desc,
+    .contact-hero-desc {
+        color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    // Breadcrumbs
+    .breadcrumb-link {
+        color: rgba(255, 255, 255, 0.75) !important;
+
+        &:hover {
+            color: #fff !important;
+        }
+    }
+
+    .breadcrumb-sep {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    .breadcrumb-active {
+        color: #fff !important;
+    }
+
+    // Blog: transparent "glass" search bar on the image
+    .blog-search-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow: none;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+
+        &:focus-within {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+        }
+
+        .search-icon {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-input {
+            color: #fff;
+
+            &::placeholder {
+                color: rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .search-clear-btn {
+            color: rgba(255, 255, 255, 0.7);
+
+            &:hover {
+                color: #fff;
+                background-color: rgba(255, 255, 255, 0.15);
+            }
+        }
+    }
+}
+
+// Banner heroes get a bit more height for the image to show
+.blog-figma-hero.hero-banner {
+    padding: 72px 0 80px;
+
+    @media (max-width: 767px) {
+        padding: 48px 0 56px;
+    }
+}
+
+.contact-hero-section.hero-banner {
+    padding: 88px 0 104px;
+
+    @media (max-width: 991px) {
+        padding: 56px 0 72px;
+    }
+}

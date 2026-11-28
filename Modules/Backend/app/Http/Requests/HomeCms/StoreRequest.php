@@ -28,11 +28,19 @@ class StoreRequest extends FormRequest
             'hero_slides.*.button_link' => 'nullable|string|max:255',
 
             // Section titles
+            'new_arrival_pretitle' => 'nullable|string|max:255',
             'new_arrival_title' => 'nullable|string|max:255',
+            'new_arrival_button_text' => 'nullable|string|max:50',
+            'featured_pretitle' => 'nullable|string|max:255',
             'featured_title' => 'nullable|string|max:255',
+            'featured_button_text' => 'nullable|string|max:50',
+            'brand_pretitle' => 'nullable|string|max:255',
             'brand_title' => 'nullable|string|max:255',
+            'testimonial_pretitle' => 'nullable|string|max:255',
+            'testimonial_title' => 'nullable|string|max:255',
             'blog_pretitle' => 'nullable|string|max:255',
             'blog_title' => 'nullable|string|max:255',
+            'blog_button_text' => 'nullable|string|max:50',
 
             // Statistics
             'statistics_background_image' => $image,
@@ -46,6 +54,7 @@ class StoreRequest extends FormRequest
             'shop_image_alt' => 'nullable|string|max:255',
             'shop_title' => 'nullable|string|max:255',
             'shop_location' => 'nullable|string|max:1000',
+            'shop_button_text' => 'nullable|string|max:50',
 
             // SEO
             'meta_title' => 'nullable|string|max:255',

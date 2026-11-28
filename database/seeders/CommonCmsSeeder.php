@@ -22,6 +22,12 @@ class CommonCmsSeeder extends Seeder
             'footer_logo_alt' => config('app.name'),
             'brand_title' => 'Our Brands',
             'latest_product_title' => 'Latest Watches',
+            'footer_description' => 'Authentic luxury timepieces from the world\'s finest watchmakers, with expert advice and after-sales care.',
+            'footer_contact_title' => 'Get in Touch',
+            'footer_phone' => null, // empty = header contact number
+            'footer_email' => 'hello@example.com',
+            'footer_legal_title' => 'Policies',
+            'copyright_text' => null, // empty = "{app name}. All rights reserved."
         ]);
     }
 }

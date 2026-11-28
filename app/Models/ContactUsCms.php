@@ -41,18 +41,6 @@ class ContactUsCms extends Model
     }
 
     /**
-     * Hero feature bullet points that have a value.
-     */
-    public function heroFeatures(): array
-    {
-        return array_values(array_filter([
-            $this->hero_feature_1,
-            $this->hero_feature_2,
-            $this->hero_feature_3,
-        ]));
-    }
-
-    /**
      * Google Maps directions URL for the office location.
      */
     public function directionsUrl(): ?string

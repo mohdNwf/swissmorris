@@ -14,9 +14,10 @@ class BlogCmsSeeder extends Seeder
         }
 
         BlogCms::create([
+            'hero_banner_image' => 'assets/images/blog/banner.png', // upload in Admin → CMS Pages → Blog Page
+            'hero_banner_image_alt' => 'Luxury watches on display',
             'hero_title' => 'Stories from the World of Watches',
             'hero_description' => '<p>Buying guides, care tips and the craftsmanship behind every timepiece.</p>',
-            'hero_category_title' => 'Popular:',
             'blogs_title' => 'Explore Topics',
             'meta_title' => 'Blog',
             'meta_description' => 'Watch guides, care tips and news.',
