@@ -14,7 +14,7 @@
     {{-- ================= 1. Hero slider ================= --}}
     @if ($slides)
         <section class="home-hero">
-            <div id="homeHero" class="carousel slide carousel-fade" data-bs-ride="{{ count($slides) > 1 ? 'carousel' : 'false' }}" data-bs-interval="6000" aria-label="Featured">
+            <div id="homeHero" class="carousel slide carousel-fade" data-bs-ride="{{ count($slides) > 1 ? 'carousel' : 'false' }}" data-bs-interval="6000" data-bs-pause="false" aria-label="Featured">
                 @if (count($slides) > 1)
                     <div class="carousel-indicators home-hero__dots">
                         @foreach ($slides as $i => $slide)
