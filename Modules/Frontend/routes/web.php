@@ -6,6 +6,7 @@ use Modules\Frontend\Http\Controllers\ContactUsController;
 use Modules\Frontend\Http\Controllers\HomeController;
 use Modules\Frontend\Http\Controllers\LegalDocumentController;
 use Modules\Frontend\Http\Controllers\ProductController;
+use Modules\Frontend\Http\Controllers\SitemapController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,6 +16,9 @@ use Modules\Frontend\Http\Controllers\ProductController;
 
 Route::name('frontend.')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
+
+    // SEO: sitemap built from live data; robots.txt points to it with the full site URL
+    Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
     Route::get('/watches', [ProductController::class, 'index'])->name('products.index');
     Route::get('/watches/{slug}', [ProductController::class, 'show'])->name('products.show');

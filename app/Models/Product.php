@@ -83,6 +83,14 @@ class Product extends Model
     }
 
     /**
+     * Enquiries sent about this watch.
+     */
+    public function contacts()
+    {
+        return $this->hasMany(Contact::class);
+    }
+
+    /**
      * Every selected filter value (watch type, movement, features …).
      */
     public function attributeValues()
