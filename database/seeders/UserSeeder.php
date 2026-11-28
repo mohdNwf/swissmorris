@@ -13,10 +13,10 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@watch.test'],
+            ['email' => 'admin@swissmorris.com'],
             [
                 'name' => 'Admin',
-                'password' => '12345678',
+                'password' => 'swissmorris@01',
                 'role' => 'admin',
                 'status' => 1,
             ]

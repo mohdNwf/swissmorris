@@ -16,9 +16,6 @@
                     <a href="{{ route('frontend.home') }}" class="site-footer__brand">
                         @if ($logoUrl)
                             <img src="{{ $logoUrl }}" alt="{{ $commonCms->footer_logo_alt ?: config('app.name') }}" class="site-footer__logo">
-                        @else
-                            <i class="bi bi-smartwatch" aria-hidden="true"></i>
-                            <span>{{ config('app.name') }}</span>
                         @endif
                     </a>
 
@@ -50,7 +47,7 @@
                         <h2 class="site-footer__title">{{ $commonCms->brand_title ?: 'Brands' }}</h2>
                         <ul class="site-footer__list">
                             @foreach ($footerBrands as $brand)
-                                <li><span>{{ $brand->title }}</span></li>
+                                <li><a href="{{ route('frontend.products.index', ['brand' => [$brand->slug]]) }}">{{ $brand->title }}</a></li>
                             @endforeach
                         </ul>
                     </div>

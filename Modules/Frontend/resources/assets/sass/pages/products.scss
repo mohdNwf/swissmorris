@@ -9,6 +9,41 @@ $p-line: #e5ebea;
 $p-whatsapp: #25d366;
 $p-whatsapp-dark: #1da851;
 
+// Slim rounded scrollbar: grey pill, darker on hover, no track.
+// Chrome/Safari/Edge use the ::-webkit-scrollbar styles; the standard
+// scrollbar-* properties would switch those off in Chrome, so they are
+// given to Firefox only.
+@mixin p-scrollbar($size: 6px, $track-margin: 0) {
+    &::-webkit-scrollbar {
+        width: $size;
+        height: $size;
+    }
+
+    &::-webkit-scrollbar-track {
+        margin: $track-margin 0;
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: #d5dcdb;
+        transition: background-color 0.2s ease;
+    }
+
+    &:hover::-webkit-scrollbar-thumb {
+        background: #b6c0bf;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #8e9a99;
+    }
+
+    @supports (-moz-appearance: none) {
+        scrollbar-width: thin;
+        scrollbar-color: #d5dcdb transparent;
+    }
+}
+
 // ---------- Banner ----------
 .products-hero {
     padding: 64px 0 56px;
@@ -69,13 +104,22 @@ $p-whatsapp-dark: #1da851;
 
 // ---------- Filters (left) ----------
 .products-sidebar {
+    // Desktop: the whole filter panel is one white card
     @media (min-width: 992px) {
         position: sticky;
         top: 150px;
         max-height: calc(100vh - 170px);
         overflow-y: auto;
-        padding-right: 6px;
-        scrollbar-width: thin;
+        padding: 24px 22px 6px;
+        border: 1px solid $p-line;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+        @include p-scrollbar(6px, 16px); // track kept clear of the rounded corners
+
+        .filter-group:last-of-type {
+            border-bottom: 0;
+        }
     }
 
     @media (max-width: 991.98px) {
@@ -93,7 +137,7 @@ $p-whatsapp-dark: #1da851;
         align-items: center;
         gap: 12px;
         padding-bottom: 16px;
-        border-bottom: 1px solid $p-text;
+        border-bottom: 1px solid $p-line;
 
         .btn-close {
             margin-left: 4px;
@@ -136,12 +180,13 @@ $p-whatsapp-dark: #1da851;
             padding: 11px 14px 11px 40px;
             border: 1px solid $p-line;
             border-radius: 999px;
-            background: #fff;
+            background: #f8fafc;
             font-size: 14px;
             outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
             &:focus {
+                background: #fff;
                 border-color: $p-green;
                 box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
             }
@@ -200,8 +245,8 @@ $p-whatsapp-dark: #1da851;
         &--scroll {
             max-height: 260px;
             overflow-y: auto;
-            padding-right: 6px;
-            scrollbar-width: thin;
+            padding-right: 10px;
+            @include p-scrollbar(4px);
         }
     }
 }

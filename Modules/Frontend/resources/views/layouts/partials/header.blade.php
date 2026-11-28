@@ -60,9 +60,7 @@
             <a class="site-navbar__brand" href="{{ route('frontend.home') }}">
                 @if ($logoUrl)
                     <img src="{{ $logoUrl }}" alt="{{ $commonCms->header_logo_alt ?: config('app.name') }}" class="site-navbar__logo">
-                @else
-                    <i class="bi bi-smartwatch" aria-hidden="true"></i>
-                    <span>{{ config('app.name') }}</span>
+
                 @endif
             </a>
 

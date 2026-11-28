@@ -14,11 +14,13 @@ class CommonCmsSeeder extends Seeder
         }
 
         CommonCms::create([
+            'header_logo' => 'assets/images/default/logo-header.png',
             'header_logo_alt' => config('app.name'),
             'contact_number' => '+1 000 000 0000',
             'alternate_number' => null,
             'header_button_text' => 'Shop Now',
             'header_button_link' => '/',
+            'footer_logo' => 'assets/images/default/logo-white.png',
             'footer_logo_alt' => config('app.name'),
             'brand_title' => 'Our Brands',
             'latest_product_title' => 'Latest Watches',

@@ -82,14 +82,18 @@ $header-border: #e8efee;
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            color: $header-green;
+            color: #000;
             font-size: 14px;
             text-decoration: none;
             transition: background-color 0.2s ease, color 0.2s ease;
 
             &:hover {
-                background: $header-green;
+                background: #000;
                 color: #fff;
+
+                img {
+                    filter: brightness(0) invert(1); // white on hover
+                }
             }
         }
 
@@ -97,6 +101,8 @@ $header-border: #e8efee;
             width: 16px;
             height: 16px;
             object-fit: contain;
+            filter: brightness(0); // uploaded icons shown in black
+            transition: filter 0.2s ease;
         }
     }
 }
@@ -139,7 +145,7 @@ $header-border: #e8efee;
     &__logo {
         display: block;
         max-height: 52px;
-        max-width: 200px;
+        max-width: 280px;
         width: auto;
         object-fit: contain;
     }
@@ -277,7 +283,8 @@ $header-border: #e8efee;
         }
 
         &__logo {
-            max-height: 42px;
+            max-height: 56px;
+            max-width: 220px;
         }
 
         &__toggler {
