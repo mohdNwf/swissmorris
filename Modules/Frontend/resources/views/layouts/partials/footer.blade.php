@@ -1,5 +1,6 @@
 {{-- Site footer (dark green). Content: Admin → CMS Pages → Common, plus brands, latest products
-     and legal documents ($commonCms, $footerBrands, $footerProducts, $footerLegal from AppServiceProvider). --}}
+     and legal documents ($commonCms, $footerBrands, $footerProducts, $footerLegal from AppServiceProvider).
+     Columns: 4 across (lg+), 2×2 (md), about + brands|watches + contact (sm), one column (xs). --}}
 @php
     $phone = $commonCms->footer_phone ?: $commonCms->contact_number;
     $email = $commonCms->footer_email;
@@ -10,7 +11,9 @@
 <footer class="site-footer">
     <div class="site-footer__main">
         <div class="container">
-            <div class="row g-5">
+            {{-- Narrower side gutter on phones: g-5's -24px row margins would stick out past the
+                 container's 12px padding and make the page scroll sideways --}}
+            <div class="row gx-4 gx-sm-5 gy-5">
                 {{-- Brand / about --}}
                 <div class="col-lg-4 col-md-6">
                     <a href="{{ route('frontend.home') }}" class="site-footer__brand">
@@ -43,9 +46,9 @@
 
                 {{-- Brands --}}
                 @if ($footerBrands->isNotEmpty())
-                    <div class="col-lg-2 col-md-6 col-6">
+                    <div class="col-lg-2 col-sm-6">
                         <h2 class="site-footer__title">{{ $commonCms->brand_title ?: 'Brands' }}</h2>
-                        <ul class="site-footer__list">
+                        <ul class="site-footer__list site-footer__list--split">
                             @foreach ($footerBrands as $brand)
                                 <li><a href="{{ route('frontend.products.index', ['brand' => [$brand->slug]]) }}">{{ $brand->title }}</a></li>
                             @endforeach
@@ -55,7 +58,7 @@
 
                 {{-- Latest products --}}
                 @if ($footerProducts->isNotEmpty())
-                    <div class="col-lg-3 col-md-6 col-6">
+                    <div class="col-lg-3 col-sm-6">
                         <h2 class="site-footer__title">{{ $commonCms->latest_product_title ?: 'Latest Watches' }}</h2>
                         <ul class="site-footer__products">
                             @foreach ($footerProducts as $product)

@@ -69,7 +69,7 @@
                 <div class="featured-blog-card p-3 p-md-4">
                     <div class="row align-items-center g-4">
                         <div class="col-lg-6">
-                            <a href="{{ route('frontend.blogs.show', $featured_blog->slug) }}" class="d-block overflow-hidden featured-img-wrapper" style="height: 340px;">
+                            <a href="{{ route('frontend.blogs.show', $featured_blog->slug) }}" class="d-block overflow-hidden featured-img-wrapper">
                                 <img src="{{ $featured_blog->thumbnail_image ? getImage($featured_blog->thumbnail_image) : asset('assets/images/default/no-image.png') }}"
                                      class="w-100 h-100 object-fit-cover featured-img"
                                      alt="{{ $featured_blog->thumbnail_image_alt ?: $featured_blog->title }}">

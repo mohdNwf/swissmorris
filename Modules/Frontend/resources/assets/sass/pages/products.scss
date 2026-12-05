@@ -393,11 +393,32 @@ $p-whatsapp-dark: #1da851;
         }
     }
 
+    // Phones: Filters and Sort side by side, the count on its own line below
     @media (max-width: 575.98px) {
         flex-wrap: wrap;
+        gap: 10px 12px;
 
-        &__sort span {
-            display: none;
+        &__count {
+            order: 3;
+            width: 100%;
+        }
+
+        &__sort {
+            flex: 1 1 0; // takes the rest of the row instead of wrapping under Filters
+            justify-content: flex-end;
+            min-width: 0;
+
+            span {
+                display: none;
+            }
+
+            select {
+                min-width: 0;
+                max-width: 100%;
+                padding: 8px 30px 8px 12px;
+                background-position: right 10px center;
+                font-size: 13px;
+            }
         }
     }
 }

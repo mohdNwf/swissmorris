@@ -146,6 +146,14 @@
             gap: 16px;
             border-radius: 18px;
         }
+
+        // Three narrow cards in a row: icon above the text, so values like the
+        // email address get the card's full width instead of breaking mid-word
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            flex-direction: column;
+            gap: 18px;
+            padding: 30px 26px 36px;
+        }
     }
 
     .contact-info-icon {

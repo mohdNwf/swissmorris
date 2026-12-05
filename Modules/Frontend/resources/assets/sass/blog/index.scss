@@ -164,8 +164,17 @@
     box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05);
 }
 .featured-blog-card .featured-img-wrapper {
+    height: 340px;
     border-radius: 18px;
     overflow: hidden;
+}
+/* Full-width image below lg: a landscape box (like the post cards) instead of a fixed
+   340px height, which cropped the sides of the image on phones */
+@media (max-width: 991.98px) {
+    .featured-blog-card .featured-img-wrapper {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
 }
 .featured-blog-card .featured-img {
     transition: transform 0.35s ease;

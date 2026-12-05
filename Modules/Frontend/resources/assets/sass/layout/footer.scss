@@ -227,13 +227,51 @@ $footer-accent: #ffffff;      // hovers / icons / heading underline
         list-style: none;
     }
 
+    // ----- Tablet portrait and phones -----
     @media (max-width: 767.98px) {
         &__main {
             padding: 52px 0 40px;
         }
 
+        &__title {
+            margin-bottom: 18px;
+        }
+
+        // Taller tap targets, same spacing between lines
+        &__list {
+            gap: 4px;
+
+            a {
+                display: inline-block;
+                padding: 4px 0;
+            }
+        }
+
+        &__contact a {
+            display: inline-block;
+            padding: 2px 0;
+        }
+
         &__bottom {
             text-align: center;
+        }
+
+        // Same documents as the Policies list just above
+        &__bottom-links {
+            display: none;
+        }
+    }
+
+    // ----- Phones: every column full width, brands in two columns -----
+    @media (max-width: 575.98px) {
+        &__list--split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 24px;
+        }
+
+        &__about {
+            max-width: none;
         }
     }
 }

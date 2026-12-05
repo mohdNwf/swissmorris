@@ -3,6 +3,7 @@
 // Logo | nav | social icons | divider | Call us (dropdown of numbers).
 // Clear glass with white content while over a hero / banner photo (body.has-hero),
 // solid white with dark content everywhere else.
+// 1024–1279px: same bar, tighter spacing.
 // Under 1024px: logo, phone button and hamburger (full-screen teal drawer).
 // =========================================================================
 $h-teal: #35746e;
@@ -30,6 +31,7 @@ $h-height-mobile: 64px;
     z-index: 50;
 
     &__bar {
+        position: relative; // anchors the numbers dropdown on mobile
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -392,8 +394,9 @@ $h-height-mobile: 64px;
     z-index: 1060;
     display: flex;
     flex-direction: column;
-    padding: 20px 24px 32px;
+    padding: $h-top-mobile 24px 32px;
     overflow-y: auto;
+    overscroll-behavior: contain; // don't scroll the page behind it
     background: $h-teal-dark;
     color: #fff;
     pointer-events: auto;
@@ -403,10 +406,16 @@ $h-height-mobile: 64px;
         display: none;
     }
 
+    // Same box as the mobile header bar, so the logo stays put and
+    // the close button lands exactly where the hamburger was
     &__top {
         display: flex;
+        flex-shrink: 0;
         align-items: center;
         justify-content: space-between;
+        height: $h-height-mobile;
+        margin: 0 -12px;
+        padding: 0 8px 0 20px;
     }
 
     &__logo {
@@ -426,8 +435,8 @@ $h-height-mobile: 64px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
         border: 1px solid rgba(255, 255, 255, 0.35);
         border-radius: 50%;
         background: transparent;
@@ -533,6 +542,25 @@ body:not(.has-hero) .site-main {
     padding-top: $h-top + $h-height + 20px;
 }
 
+// ----- 1024–1279px: full bar, tighter spacing so a wide logo or more social icons still fit -----
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+    .sm-header {
+        &__bar {
+            gap: 16px;
+            padding-left: 28px;
+        }
+
+        &__nav ul {
+            gap: 24px;
+        }
+
+        &__social a {
+            width: 32px;
+            height: 32px;
+        }
+    }
+}
+
 // ----- Under 1024px: logo, phone button, hamburger -----
 @media (max-width: $h-mobile) {
     .sm-header {
@@ -546,8 +574,14 @@ body:not(.has-hero) .site-main {
             gap: 12px;
         }
 
-        &__logo img {
-            height: 40px;
+        &__logo {
+            // A wide logo shrinks instead of pushing the buttons off the bar
+            img {
+                height: 40px;
+                max-width: 160px;
+                object-fit: contain;
+                object-position: left center;
+            }
         }
 
         &__nav,
@@ -567,6 +601,17 @@ body:not(.has-hero) .site-main {
 
     .sm-call__btn {
         display: none;
+    }
+
+    // Numbers card hangs from the bar's right edge (not the small phone icon),
+    // so it never runs off the left of a narrow screen
+    .sm-call {
+        position: static;
+
+        &__menu {
+            width: 320px;
+            max-width: 100%;
+        }
     }
 
     body:not(.has-hero) .site-main {
